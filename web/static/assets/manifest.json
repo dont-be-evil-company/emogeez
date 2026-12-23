@@ -16,8 +16,8 @@
 	"lang": "en-US",
 	"name": "EmoGeez",
 	"short_name": "EmoGeez",
-	"scope": "./",
-	"start_url": "./",
+	"scope": "../",
+	"start_url": "../",
 	"description": "Simple no-fuzz PWA to find, copy and paste emojis with ease.",
-	"id": "./"
+	"id": "../"
 }
