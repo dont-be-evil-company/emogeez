@@ -40,8 +40,6 @@ jobs:
         with:
           version: 12.6.0
           cache: true
-          run_install: true
-          run_install.cwd: web
           cache_dependency_path: web/pnpm-lock.yaml
       - name: Install dependencies
         run: sudo apt-get install -y imagemagick
