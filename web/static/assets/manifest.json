@@ -1,0 +1,23 @@
+{
+	"theme_color": "#ffd93b",
+	"background_color": "#fff8dc",
+	"icons": [
+		{
+			"purpose": "maskable",
+			"sizes": "512x512",
+			"src": "icon512_maskable.png",
+			"type": "image/png"
+		},
+		{ "purpose": "any", "sizes": "512x512", "src": "icon512_rounded.png", "type": "image/png" }
+	],
+	"orientation": "any",
+	"display": "standalone",
+	"dir": "auto",
+	"lang": "en-US",
+	"name": "EmoGeez",
+	"short_name": "EmoGeez",
+	"scope": "./",
+	"start_url": "./",
+	"description": "Simple no-fuzz PWA to find, copy and paste emojis with ease.",
+	"id": "./"
+}

@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+	themes:
+		light --default,
+		dark --prefersdark;
+}
+
+:root {
+	--emogeez-yellow: #ffd93b;
+	--emoji-size: 1.85rem;
+}
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	background: var(--color-base-200);
+}
+
+body {
+	margin: 0;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.app-shell {
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+	max-width: 56rem;
+	margin: 0 auto;
+	overflow: hidden;
+	background: var(--color-base-100);
+}
+
+.app-header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.9rem 1rem 0.6rem;
+}
+
+.brand {
+	display: flex;
+	gap: 0.7rem;
+	align-items: center;
+}
+
+.brand-logo {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+.brand h1 {
+	margin: 0;
+	font-size: 1.25rem;
+	line-height: 1.1;
+}
+
+.brand p {
+	margin: 0;
+	font-size: 0.8rem;
+	opacity: 0.7;
+}
+
+.search-wrap {
+	flex: 1 1 14rem;
+}
+
+.search-input {
+	width: 100%;
+	border: 1px solid color-mix(in oklab, var(--color-base-content) 16%, transparent);
+	border-radius: 999px;
+	background: var(--color-base-200);
+	padding: 0.55rem 0.95rem;
+	outline: none;
+}
+
+.search-input:focus {
+	border-color: var(--emogeez-yellow);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--emogeez-yellow) 45%, transparent);
+}
+
+.category-bar {
+	display: flex;
+	gap: 0.2rem;
+	overflow-x: auto;
+	padding: 0.25rem 0.75rem 0.55rem;
+}
+
+.category-btn {
+	flex: 0 0 auto;
+	width: 2.4rem;
+	height: 2.4rem;
+	border: 0;
+	border-radius: 0.7rem;
+	background: transparent;
+	font-size: 1.2rem;
+	cursor: pointer;
+}
+
+.category-btn.active,
+.category-btn:hover {
+	background: var(--color-base-200);
+}
+
+.category-btn.active {
+	box-shadow: inset 0 -2px 0 var(--emogeez-yellow);
+}
+
+.app-main {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	padding: 0.25rem 0.6rem 0.8rem;
+}
+
+.emoji-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(2.7rem, 1fr));
+	gap: 0.15rem;
+}
+
+.emoji-btn {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	aspect-ratio: 1;
+	border: 0;
+	border-radius: 0.65rem;
+	background: transparent;
+	cursor: pointer;
+	user-select: none;
+	-webkit-touch-callout: none;
+	touch-action: manipulation;
+}
+
+.emoji-btn:hover,
+.emoji-btn:focus-visible,
+.emoji-btn.focused {
+	background: var(--color-base-200);
+	outline: none;
+}
+
+.emoji-glyph {
+	font-family:
+		'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
+	font-size: var(--emoji-size);
+	line-height: 1;
+}
+
+.compose-bar {
+	display: flex;
+	gap: 0.6rem;
+	align-items: center;
+	padding: 0.65rem 0.8rem calc(0.65rem + env(safe-area-inset-bottom));
+	border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+	background: var(--color-base-100);
+}
+
+.compose-items {
+	display: flex;
+	flex: 1;
+	gap: 0.2rem;
+	align-items: center;
+	min-height: 2.4rem;
+	overflow-x: auto;
+}
+
+.compose-empty {
+	margin: 0;
+	font-size: 0.85rem;
+	opacity: 0.65;
+}
+
+.compose-chip {
+	border: 0;
+	background: transparent;
+	padding: 0.15rem;
+	cursor: pointer;
+}
+
+.compose-actions {
+	display: flex;
+	gap: 0.35rem;
+}
+
+.compose-copy {
+	background: var(--emogeez-yellow);
+	color: #3e4347;
+	border: 0;
+}
+
+.variant-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	display: grid;
+	place-items: end center;
+	padding: 1rem;
+}
+
+.variant-dismiss {
+	position: absolute;
+	inset: 0;
+	border: 0;
+	background: rgb(0 0 0 / 0.45);
+	cursor: pointer;
+}
+
+.variant-sheet {
+	position: relative;
+	z-index: 1;
+	width: min(28rem, 100%);
+	border-radius: 1rem;
+	background: var(--color-base-100);
+	padding: 1rem;
+	box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+}
+
+.variant-header {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	margin-bottom: 0.85rem;
+}
+
+.variant-header p {
+	margin: 0;
+}
+
+.variant-header .btn {
+	margin-left: auto;
+}
+
+.tone-row,
+.variant-default {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+}
+
+.tone-row .emoji-btn,
+.variant-default .emoji-btn,
+.tone-matrix .emoji-btn {
+	width: 2.8rem;
+}
+
+.tone-matrix {
+	display: grid;
+	grid-template-columns: 1.4rem repeat(5, 2.8rem);
+	gap: 0.2rem;
+	justify-content: center;
+	margin-top: 0.6rem;
+}
+
+.tone-axis {
+	display: grid;
+	place-items: center;
+}
+
+.tone-dot {
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 999px;
+	border: 1px solid rgb(0 0 0 / 0.15);
+}
+
+.toast-copied {
+	position: fixed;
+	left: 50%;
+	bottom: 5.2rem;
+	z-index: 50;
+	transform: translateX(-50%);
+	border-radius: 999px;
+	background: #3e4347;
+	color: white;
+	padding: 0.45rem 0.9rem;
+	font-size: 0.9rem;
+}
+
+.empty-state {
+	padding: 2rem 1rem;
+	text-align: center;
+	opacity: 0.7;
+}
+
+@media (min-width: 720px) {
+	.variant-backdrop {
+		place-items: center;
+	}
+
+	.app-shell {
+		height: 100dvh;
+		border-inline: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
+	}
+}
